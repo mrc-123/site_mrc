@@ -15,6 +15,7 @@ import CTA from "@/componets/sections/CTA";
 import { CONTACT } from "@/lib/contact";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faq" },
   title: "الأسئلة الشائعة | مساكن الرفاهية للتطوير العقاري",
   description:
     "أجوبة شاملة لأكثر الاستفسارات شيوعاً حول شراء الوحدات، الحجز، التمويل، الضمانات، وتسليم الوحدات من مساكن الرفاهية.",

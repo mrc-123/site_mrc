@@ -20,6 +20,7 @@ import CTA from "@/componets/sections/CTA";
 import { CONTACT } from "@/lib/contact";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "الشروط والأحكام | مساكن الرفاهية للتطوير العقاري",
   description:
     "الشروط والأحكام القانونية الرسمية لموقع مساكن الرفاهية للتطوير العقاري، بما فـي ذلك شروط الاستخدام والحجز والبيع والدفع والتعهدات والمسؤوليات وفق الأنظمة السعودية.",

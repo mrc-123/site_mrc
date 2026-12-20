@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { cache } from "react";
 import UnitImageLightbox from "@/componets/ui/UnitImageLightbox";
 import Link from "next/link";
 import Image from "next/image";
@@ -147,7 +149,7 @@ type UnitPageData = {
   floorPlanImages: ProjectAsset[];
 };
 
-async function loadUnitPage(unitId: string): Promise<UnitPageData | null> {
+const loadUnitPage = cache(async (unitId: string): Promise<UnitPageData | null> => {
   try {
     const storedUnit = unitId ? await getUnitById(unitId) : null;
     if (!storedUnit) return null;
@@ -231,6 +233,19 @@ async function loadUnitPage(unitId: string): Promise<UnitPageData | null> {
   } catch {
     return null;
   }
+});
+
+export async function generateMetadata({ params }: UnitPageParams): Promise<Metadata> {
+  const { unitId } = await params;
+  const data = await loadUnitPage(unitId);
+  if (!data) return { robots: { index: false } };
+
+  const { unit, project } = data;
+  const title = ["الوحدة " + unit.unitNumber, project?.title, "مساكن الرفاهية"].filter(Boolean).join(" | ");
+  return {
+    title,
+    alternates: { canonical: "/units/" + encodeURIComponent(unit.id) },
+  };
 }
 
 // ============================================================

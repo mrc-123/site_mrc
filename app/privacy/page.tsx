@@ -16,6 +16,7 @@ import CTA from "@/componets/sections/CTA";
 import { CONTACT } from "@/lib/contact";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "سياسة الخصوصية | مساكن الرفاهية للتطوير العقاري",
   description:
     "سياسة الخصوصية الخاصة بمساكن الرفاهية للتطوير العقاري، توضح كيفـية جمع وحماية واستخدام البيانات الشخصية لعملائنا وزوار الموقع وفق الأنظمة السعودية.",

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowUpLeft, Phone, MessageCircle, Tag, ArrowLeft } from "lucide-react";
 import CTA from "@/componets/sections/CTA";
@@ -5,6 +6,11 @@ import PortfolioImage from "@/componets/ui/PortfolioImage";
 import { getAllActiveOffers } from "@/lib/data/offersSupabase";
 import { OFFER_TYPE_LABELS, type PromotionalOfferRecord } from "@/lib/types/project";
 import { CONTACT } from "@/lib/contact";
+
+export const metadata: Metadata = {
+  title: "العروض العقارية | مساكن الرفاهية",
+  alternates: { canonical: "/offers" },
+};
 
 export const dynamic = "force-dynamic";
 const sar = (value: number) => new Intl.NumberFormat("ar-SA", { maximumFractionDigits: 0 }).format(value) + " ر.س";

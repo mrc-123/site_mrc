@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpLeft, ArrowDown, MapPin } from "lucide-react";
 import { CONTACT } from "@/lib/contact";
 import CTA from "@/componets/sections/CTA";
+
+export const metadata: Metadata = {
+  title: "من نحن | مساكن الرفاهية",
+  alternates: { canonical: "/about" },
+};
 
 const values = [
   { title: "الجودة أولًا", text: "نهتم بالمواد والتنفيذ والتشطيبات، لأن جودة المسكن تبدأ من التفاصيل التي تُرى والتي لا تُرى." },

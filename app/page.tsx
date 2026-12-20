@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import HeroSection from "@/componets/horizon-home/HeroSection";
 import PropertySearchPanel from "@/componets/horizon-home/PropertySearchPanel";
@@ -15,6 +16,8 @@ import { getCommercialStatus, getConstructionStatus, getProjectCombinedStatusTex
 import "./horizon-home.css";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 async function PortfolioSections() {
   const [records, offers] = await Promise.all([

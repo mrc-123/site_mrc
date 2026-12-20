@@ -12,6 +12,7 @@ import {
   BadgeInfo,
 } from "lucide-react";
 import { CONTACT } from "@/lib/contact";
+import { SITE_URL } from "@/lib/site-url";
 import ProjectMap from "@/componets/ui/ProjectMap";
 import UnitCard from "@/componets/ui/UnitCard";
 import TableCard, {
@@ -56,13 +57,13 @@ function toPublicMedia({ id, title, assetType, publicUrl, mimeType, fileSizeByte
 }
 
 function projectPageUrl(id: string) {
-  return `https://masaken-rc.com.sa/projects/${encodeURIComponent(id)}`;
+  return SITE_URL + "/projects/" + encodeURIComponent(id);
 }
 
 export async function generateMetadata({ params }: ProjectPageParams): Promise<Metadata> {
   const { id } = await params;
   const project = await loadProject(id).catch(() => null);
-  if (!project) return {};
+  if (!project) return { robots: { index: false } };
 
   const assets = await loadProjectAssets(id);
   const cover = assets.find((asset) => asset.assetType === "cover" && asset.publicUrl);
@@ -72,7 +73,7 @@ export async function generateMetadata({ params }: ProjectPageParams): Promise<M
   const description = location
     ? `${location}. استكشف تفاصيل المشروع وصوره من مساكن الرفاهية.`
     : "استكشف تفاصيل المشروع وصوره من مساكن الرفاهية.";
-  const url = projectPageUrl(id);
+  const url = projectPageUrl(project.id);
   const images = [{ url: image, alt: project.title }];
 
   return {

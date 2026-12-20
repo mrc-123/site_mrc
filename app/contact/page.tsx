@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowUpLeft, Phone, Mail, MessageCircle } from "lucide-react";
 import ContactForm from "@/componets/ui/ContactForm";
 import Location from "@/componets/sections/Location";
 import { CONTACT } from "@/lib/contact";
+
+export const metadata: Metadata = {
+  title: "تواصل معنا | مساكن الرفاهية",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   const channels = [
