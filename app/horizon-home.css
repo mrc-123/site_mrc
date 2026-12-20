@@ -1,0 +1,394 @@
+
+.horizon-home {
+  padding-top: 96px;
+  background: #fff;
+  color: #111;
+  --duration-micro: 180ms;
+  --duration-ui: 240ms;
+  --duration-reveal: 600ms;
+  --duration-image: 850ms;
+  --duration-hero: 1100ms;
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.horizon-home h2::before {
+  display: block;
+  width: 0.85em;
+  height: 3px;
+  margin-block-end: 0.28em;
+  border-radius: 999px;
+  background-color: var(--brand-heading);
+  content: "";
+}
+
+body:has(.horizon-home) .masaken-header[data-home="true"]:not(.menu-open) {
+  background: #fff;
+  border-color: #e5e5e5;
+}
+body:has(.horizon-home) .masaken-header[data-home="true"]:not(.menu-open)
+  :is(.header-brand, .header-brand small, .header-desktop-nav a, .header-toggle) { color: #111; }
+body:has(.horizon-home) .masaken-header[data-home="true"]:not(.menu-open) .header-brand img { filter: brightness(0); }
+body:has(.horizon-home) .masaken-header[data-home="true"]:not(.menu-open) .header-contact {
+  border: 1px solid #111;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+}
+@media (max-width: 999px) { .horizon-home { padding-top: 82px; } }
+@media (prefers-reduced-motion: reduce) {
+  .horizon-home *, .horizon-home *::before, .horizon-home *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* Keyframe Animations for Cinematic Architectural Reveals */
+@keyframes heroCurtain {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.05);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+    transform: scale(1.0);
+  }
+}
+
+@keyframes lineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalBackdrop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalContent {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulseGently {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Reusable Animation Utility Classes */
+.horizon-home .animate-hero-curtain {
+  animation: heroCurtain var(--duration-hero) var(--ease-curtain) forwards;
+  will-change: clip-path, transform;
+}
+
+.horizon-home .animate-hero-title {
+  animation: lineReveal var(--duration-reveal) var(--ease-architectural) 0.05s both;
+}
+
+.horizon-home .animate-hero-desc {
+  animation: lineReveal var(--duration-reveal) var(--ease-architectural) 0.22s both;
+}
+
+.horizon-home .animate-hero-cta {
+  animation: lineReveal var(--duration-reveal) var(--ease-architectural) 0.38s both;
+}
+
+.horizon-home .animate-hero-badge {
+  animation: fadeInScale var(--duration-reveal) var(--ease-architectural) 0.55s both;
+}
+
+/* Editorial Underline for Navigation */
+.horizon-home .nav-link-animated {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.horizon-home .nav-link-animated::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: #111111;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 260ms var(--ease-architectural);
+}
+
+.horizon-home .nav-link-animated:hover::after,
+.horizon-home .nav-link-animated.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Restrained Hover Lift & Scale Utilities */
+.horizon-home .hover-lift {
+  transition: transform 240ms var(--ease-architectural), box-shadow 240ms var(--ease-architectural);
+}
+
+.horizon-home .hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+}
+
+.horizon-home .hover-scale-subtle {
+  transition: transform 600ms var(--ease-architectural);
+}
+
+.horizon-home .hover-scale-subtle:hover {
+  transform: scale(1.03);
+}
+
+/* Stagger Utilities */
+.horizon-home .stagger-1 { transition-delay: 50ms; }
+.horizon-home .stagger-2 { transition-delay: 100ms; }
+.horizon-home .stagger-3 { transition-delay: 150ms; }
+.horizon-home .stagger-4 { transition-delay: 200ms; }
+.horizon-home .stagger-5 { transition-delay: 250ms; }
+.horizon-home .stagger-6 { transition-delay: 300ms; }
+
+/* Custom utility classes */
+.horizon-home .container-custom {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .horizon-home .container-custom {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .horizon-home .container-custom {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Glass & subtle card states */
+.horizon-home .border-subtle {
+  border: 1px solid #E5E5E5;
+}
+
+.horizon-home .bg-secondary-theme {
+  background-color: #F6F6F4;
+}
+
+.horizon-home .bg-hover-theme {
+  background-color: #EEEEEC;
+}
+
+.horizon-home .text-secondary-theme {
+  color: #595959;
+}
+
+/* Screen reader only utility */
+.horizon-home .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.horizon-home .sr-only:focus,
+.horizon-home .focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* ==========================================================================
+   HORIZON ESTATE UNIFIED BUTTON DESIGN SYSTEM
+   ========================================================================== */
+
+.horizon-home .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background-color: #111111;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid transparent;
+  transition: all 200ms var(--ease-architectural);
+}
+
+.horizon-home .btn-primary:hover:not(:disabled) {
+  background-color: #000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.horizon-home .btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.horizon-home .btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #111111;
+}
+
+.horizon-home .btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.horizon-home .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: #111111;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1px solid #E5E5E5;
+  transition: all 200ms var(--ease-architectural);
+}
+
+.horizon-home .btn-secondary:hover:not(:disabled) {
+  background-color: #F6F6F4;
+  border-color: #111111;
+}
+
+.horizon-home .btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.horizon-home .btn-secondary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #111111;
+}
+
+.horizon-home .btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.horizon-home .btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  color: #111111;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1px solid #CCCCCC;
+  transition: all 200ms var(--ease-architectural);
+}
+
+.horizon-home .btn-white:hover:not(:disabled) {
+  background-color: #EEEEEC;
+  border-color: #111111;
+}
+
+.horizon-home .btn-white:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.horizon-home .btn-white:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #111111;
+}
+
+/* Button Size Modifiers */
+.horizon-home .btn-sm {
+  padding: 0.5rem 1rem !important;
+  font-size: 12.5px !important;
+}
+
+.horizon-home .btn-lg {
+  padding: 0.875rem 1.75rem !important;
+  font-size: 14px !important;
+}
+
+/* Reusable Circular Icon Button */
+.horizon-home .btn-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid #E5E5E5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+  background-color: #FFFFFF;
+  cursor: pointer;
+  transition: all 200ms var(--ease-architectural);
+}
+
+.horizon-home .btn-icon:hover {
+  background-color: #F6F6F4;
+  border-color: #111111;
+}
+
+.horizon-home .btn-icon:active {
+  transform: scale(0.94);
+}
+
+.horizon-home .btn-icon:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #111111;
+}

@@ -1,0 +1,2 @@
+[functions.website-contracts-reader]
+verify_jwt = false

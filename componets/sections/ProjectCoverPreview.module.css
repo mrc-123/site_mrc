@@ -1,0 +1,17 @@
+.fade,
+:global(body):has(.page) > :is(:global(.masaken-header), :global(footer)) {
+  transition: opacity 350ms ease;
+}
+
+.page[data-previewing="true"] .fade,
+:global(body):has(.page[data-previewing="true"]) > :is(:global(.masaken-header), :global(footer)) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade,
+  :global(body):has(.page) > :is(:global(.masaken-header), :global(footer)) {
+    transition: none;
+  }
+}
